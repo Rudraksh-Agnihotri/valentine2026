@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+
+  <!-- 8-bit font -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #fff0f5;
+      font-family: 'Press Start 2P', cursive;
+      overflow: hidden;
+    }
+
+    .card {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      color: #ff4d6d;
+      margin-bottom: 40px;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      position: relative;
+      width: 320px;
+      height: 140px;
+      margin: auto;
+    }
+
+    button {
+      position: absolute;
+      padding: 14px 24px;
+      font-size: 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      left: 20px;
+      top: 50px;
+      transform-origin: center;
+    }
+
+    #no {
+      background-color: #6c757d;
+      color: white;
+      left: 200px;
+      top: 50px;
+    }
+
+    /* SCREEN SHAKE */
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-10px, 5px); }
+      40% { transform: translate(10px, -5px); }
+      60% { transform: translate(-10px, -5px); }
+      80% { transform: translate(10px, 5px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .shake {
+      animation: shake 0.4s infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>WILL YOU BE<br>MY VALENTINE?</h1>
+
+    <div class="buttons" id="box">
+      <button id="yes">YES</button>
+      <button id="no">NO</button>
+    </div>
+  </div>
+
+  <!-- SOUND EFFECT -->
+  <audio id="winSound">
+    <source src="https://www.myinstants.com/media/sounds/vine-boom.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    console.log("JS LOADED");
+
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+    const box = document.getElementById("box");
+    const sound = document.getElementById("winSound");
+
+    let scale = 1;
+
+    function moveNo() {
+      // grow YES
+      scale += 0.2;
+      yes.style.transform = "scale(" + scale + ")";
+
+      // reposition NO inside the box
+      const maxX = box.clientWidth - no.offsetWidth;
+      const maxY = box.clientHeight - no.offsetHeight;
+
+      no.style.left = Math.random() * maxX + "px";
+      no.style.top = Math.random() * maxY + "px";
+    }
+
+    no.addEventListener("mouseenter", moveNo);
+    no.addEventListener("click", moveNo);
+
+    yes.addEventListener("click", () => {
+      // screen shake + sound
+      document.body.classList.add("shake");
+      sound.currentTime = 0;
+      sound.play();
+
+      setTimeout(() => {
+        document.body.classList.remove("shake");
+
+        document.body.innerHTML =
+          '<div style="height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff0f5;text-align:center;gap:20px;">' +
+            '<h1 style="color:#ff4d6d;font-size:2rem;line-height:1.6;">YOU SAID YES 💖</h1>' +
+            '<img src="https://media.giphy.com/media/9RUf8IM9NNGS6bCQ1E/giphy.gif" width="320" style="image-rendering:pixelated;">' +
+            '<p style="font-size:0.9rem;">MISSION COMPLETE</p>' +
+          '</div>';
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>
